@@ -1,0 +1,30 @@
+C O N C L U S I O N E S
+
+
+    • La Api Petstore Swagger permite ejecutar el flujo totalmente completo de gestión de mascota como son: creación, consulta por ID, actualización de datos, consulta por estado y con ésto se devuelve los códigos HTTP esperados y estructuras de respuesta coherentes con la documentación.
+      
+    • La especificación OpenAPI (Swagger) facilita la identificación inmediata de los Inputs necesarios (como el body en formato JSON) y los esquemas de output necesarios, lo que reduce el tiempo de configuración de las pruebas.
+      
+    • Más allá de recibir un código 200, los test (scripts de validación) son esenciales para asegurar que el cambio de estatus a ¨sold¨ se refleje efectivamente en la base de datos. La prueba cruzada (actualizar en un endpoint y buscar inmediatamente otro) es la mejor práctica para confirmar la consistencia del backend. 
+      
+    • El servicio requiere que la actualización (PUT/pet) se envié el objeto completo de la mascota, lo que obliga a obtener primero los datos existentes para cambiarlos, en comportamiento que debe considerarse en el diseño de pruebas.
+      
+    • Las pruebas automatizadas con Karate validan de forma efectiva cada paso del escenario, demostrando que la herramienta facilita la parametrización de datos, la reutilización de variables y la generación de reportes detallados. 
+
+
+H A L L A Z G O S
+
+
+    • Se confirmo que al añadir una mascota (POST/pet), el sistema procesa correctamente el cuerpo del mensaje y en formato Json. La persistencia es inmediata, permitiendo que la consulta posterior por ID devuelva un objeto con integridad total de datos.
+      
+    • Es necesario incluir todos los campos obligatorio, ya que el PUT reemplaza el recurso completo.
+
+    • Se observó que el servicio puede incluir varias mascotas con el mismo estado, por lo que la validación debe verificar que la mascota modificada este presente en la lista correspondiente.
+      
+    • Se utilizó un id generado dinámicamente para evitar conflictos con datos repetitivos y existentes.
+      
+    • Al realizar la búsqueda por estatus el hallazgo principal es que la API responde con una colección (Array) y no con un objeto único. Esto implica que los tests de validación deben estar preparados para repetir o verificar la presencia del ID especifico dentro de una lista de resultados obtenidos.
+      
+    • Al capturar las salidas, se determina que la API tiene un tiempo de respuesta óptimo para operaciones coordinadas. Esto facilita la automatización de pruebas de regresión, asegurando que futuras modificaciones en el código no afecten las funcionalidades básicas de gestión de mascotas.
+      
+    • Utilizar el ID devuelto por el servidor como una variable de entorno es indispensable; para que las pruebas de consulta y de actualización sean dinámicas y no dependan de datos como se suelen llamar ¨quemados¨ (hardcoded).
